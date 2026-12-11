@@ -348,8 +348,8 @@ urlPrefix: https://fetch.spec.whatwg.org/; spec: FETCH; type: dfn
           readonly attribute DOMHighResTimeStamp responseEnd;
           readonly attribute DOMHighResTimeStamp workerRouterEvaluationStart;
           readonly attribute DOMHighResTimeStamp workerCacheLookupStart;
-          readonly attribute DOMString workerMatchedRouterSource;
-          readonly attribute DOMString workerFinalRouterSource;
+          readonly attribute DOMString workerMatchedSourceType;
+          readonly attribute DOMString workerFinalSourceType;
           readonly attribute unsigned long long  transferSize;
           readonly attribute unsigned long long  encodedBodySize;
           readonly attribute unsigned long long  decodedBodySize;
@@ -749,13 +749,13 @@ urlPrefix: https://fetch.spec.whatwg.org/; spec: FETCH; type: dfn
       [=service worker timing info/worker cache lookup start=].
     </p>
     <p dfn-for="PerformanceResourceTiming">
-      The <dfn attribute export oldids="idl-def-performanceresourcetiming-workermatchedroutersource">workerMatchedRouterSource</dfn> getter steps are to return
+      The <dfn attribute export oldids="idl-def-performanceresourcetiming-workermatchedroutersource,dom-performanceresourcetiming-workermatchedroutersource">workerMatchedSourceType</dfn> getter steps are to return
       <a>this</a>'s <a for="PerformanceResourceTiming">timing
         info</a>'s [=fetch timing info/service worker timing info=]'s
       [=service worker timing info/worker matched router source=].
     </p>
     <p dfn-for="PerformanceResourceTiming">
-      The <dfn attribute export oldids="idl-def-performanceresourcetiming-workerfinalroutersource">workerFinalRouterSource</dfn> getter steps are to return
+      The <dfn attribute export oldids="idl-def-performanceresourcetiming-workerfinalroutersource,dom-performanceresourcetiming-workerfinalroutersource">workerFinalSourceType</dfn> getter steps are to return
       <a>this</a>'s <a for="PerformanceResourceTiming">timing
         info</a>'s [=fetch timing info/service worker timing info=]'s
       [=service worker timing info/worker final router source=].
