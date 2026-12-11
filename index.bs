@@ -760,6 +760,14 @@ urlPrefix: https://fetch.spec.whatwg.org/; spec: FETCH; type: dfn
         info</a>'s [=fetch timing info/service worker timing info=]'s
       [=service worker timing info/worker final router source=].
     </p>
+    <p class='note'>
+      The {{PerformanceResourceTiming/workerMatchedSourceType}} and
+      {{PerformanceResourceTiming/workerFinalSourceType}} attribute names
+      diverge from the underlying [=service worker timing info/worker matched router source=]
+      and [=service worker timing info/worker final router source=] terminology
+      solely for web compatibility with early implementations, and should not
+      be used as a naming precedent for new attributes.
+    </p>
     <section>
       <h4 id="sec-render-blocking-status-types" oldids="dom-renderblockingstatustype,idl-def-renderblockingstatustype">
         RenderBlockingStatusType enum
