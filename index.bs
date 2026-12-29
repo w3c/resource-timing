@@ -41,6 +41,9 @@ spec:html; type:dfn; for:/; text:global object
 urlPrefix: https://www.w3.org/TR/performance-timeline/; spec: PERFORMANCE-TIMELINE-2; type: dfn
     text: Performance Timeline; url: #performance-timeline
     text: performance entry buffer; url: #dfn-performance-entry-buffer
+    text: relevant performance entry tuple; url: #dfn-relevant-performance-entry-tuple
+    text: dropped entries count; url: #dfn-dropped-entries-count
+    text: determine if a performance entry buffer is full; url: #dfn-determine-if-a-performance-entry-buffer-is-full
     text: Queue a PerformanceEntry; url: #dfn-queue-a-performanceentry
     text: initialize a PerformanceEntry; url: #dfn-initialize-a-performanceentry
     text: performance timeline task source; url: #dfn-performance-timeline-task-source
@@ -909,6 +912,12 @@ true.</li>
 buffer</a>.</li>
 <li>Increase <a>resource timing secondary buffer current size</a> by
 1.</li>
+<li>Let <i>tuple</i> be the <a>relevant performance entry tuple</a> for
+<code>"resource"</code> and <i>new entry</i>'s <a>relevant global object</a>.</li>
+<li>Increase <i>tuple</i>'s <a>dropped entries count</a> by 1.
+<p class="note">The entry counts as dropped exactly once, whether it is
+later copied to the <a>performance entry buffer</a> or discarded.</p>
+</li>
 </ol>
 <p>To <dfn id="dfn-copy-secondary-buffer">copy secondary buffer</dfn>, run the following steps:</p>
 <ol>
@@ -1183,7 +1192,9 @@ sufficiently (by calling
       |bodyInfo|, |responseStatus|, and |deliveryType|.
     </li>
     <li>
-      <a>Queue a PerformanceEntry</a> |entry|.
+      <a>Queue a PerformanceEntry</a> |entry|, skipping the steps that
+      <a>determine if a performance entry buffer is full</a> and append
+      |entry| to the <a>performance entry buffer</a>.
     </li>
     <li>[=Add a PerformanceResourceTiming entry|Add=] |entry| to
     |global|'s <a>performance entry buffer</a>.
