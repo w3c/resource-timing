@@ -503,7 +503,7 @@ urlPrefix: https://fetch.spec.whatwg.org/; spec: FETCH; type: dfn
           </li>
           <li>
             <code>"link"</code>, if the request is the result of processing
-            an <{link}> element.
+            a <{link}> element.
           </li>
           <li>
             <code>"object"</code>, if the request is the result of processing
